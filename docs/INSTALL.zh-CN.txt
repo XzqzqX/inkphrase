@@ -1,0 +1,90 @@
+拾句 InkPhrase：自己编译、安装到 iPhone
+更新：2026-12-03（统一仓库 inkphrase）
+
+你可以全程在自己的浏览器和电脑里操作，不需要把账号交给我。
+GitHub 不用下载，用网页即可。电脑上需要安装的是 AltServer 及其依赖。
+
+当前状态
+原生源码已完成类型检查、代码检查、核心测试和 iOS JavaScript 打包。
+还没有在 Mac 上跑完 Xcode 编译，也没有生成可以安装的 IPA。
+因此第一步是尝试云端编译；编译成功后才进入手机安装步骤。
+
+一、准备源码
+
+你的项目目录：
+D:\文件\乱七八糟的华电的课\润plan\ALGANT\学习\捞\APP\InkPhrase
+
+使用项目里面的 repository 文件夹，它是新版 GitHub 仓库的完整内容。
+也可以解压同目录的 inkphrase-repository.zip。它是源码包，不是手机安装包。
+打开解压后的文件夹，应直接看到 .github、apps、docs、README.md。现有 iOS 应用在 apps/ios，未来平台规划在 apps/other。
+
+二、把源码放到自己的私有 GitHub 仓库
+
+1. 在电脑的 Chrome 或 Edge 打开 https://github.com/new ，登录自己的 GitHub。
+2. Repository name 填 inkphrase；可见性选择 Private（私有）。
+3. 可以勾选 Add a README file，然后点击 Create repository。
+4. 进入仓库，点 Add file → Upload files。
+5. 打开 repository 或解压后的仓库目录，选中里面的全部文件和文件夹，拖进上传区域。
+   上传的是目录“里面的内容”，不要把最外层 repository 文件夹整个拖进去，也不要只上传 ZIP。
+   .github 文件夹必须保留；它包含云端编译流程。
+6. 等待上传完成，选择提交到 main 分支，点击 Commit changes。若选了新分支，需要将其合并到 main。
+7. 核对仓库首页直接能看到 apps 文件夹，package.json 应位于 apps/ios；点开 .github/workflows，应看到 ios-personal.yml。
+
+GitHub 官方上传说明：
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+
+三、编译并下载 iPhone 安装包
+
+1. 点仓库上方 Actions。
+2. 左侧选择 Build personal iPhone IPA。
+3. 点 Run workflow，分支选择 main，再点绿色 Run workflow。
+4. 等任务完成。黄色表示运行中，绿色表示成功，红色表示失败。
+5. 成功后点开这次任务，找到 Artifacts，下载 InkPhrase-personal-iPhone。
+6. 解压下载的文件，里面应有 InkPhrase-unsigned.ipa 和 SHA-256 校验文件。
+   这个 IPA 是真机未签名包，下面用自己的 Apple 账号签名后安装。
+
+本流程没有配置 App Store 上传，也不要求在 GitHub 中填写 Apple 账号密码。
+云端 Mac 会使用 GitHub Actions 配额。若页面提示额度不足或收费要求，先检查自己的用量；本项目没有要求开启付费超额构建。
+
+如果没有 Run workflow：核对 .github/workflows/ios-personal.yml 是否在 main 分支正确位置。
+如果红色失败：点开失败的步骤，复制末尾约 30 行错误给我，我可以修改代码或构建配置。
+如果运行未成功，不要把源码 ZIP 或 JS bundle 当成手机安装包。
+目前工作流尚未实际跑通，首次运行可能需要修正 Xcode 或依赖问题。
+
+GitHub 官方运行说明：
+https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
+GitHub 官方下载说明：
+https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts
+
+四、用 Windows 安装到 iPhone
+
+建议先拿到 IPA，再安装这部分工具。
+
+1. 打开 AltStore 的 Windows 官方教程：
+   https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows
+   使用 AltStore Classic 的 Windows 路线。
+2. 按教程安装 Apple 提供的 iTunes、iCloud，以及 AltServer for Windows。
+   官方教程提供下载链接；如果已有 Microsoft Store 版 iCloud，请按教程的兼容步骤处理。
+3. 运行 AltServer，用数据线连接并解锁 iPhone，在手机上选择信任这台电脑。
+4. 按教程在 iTunes 中设置 Wi-Fi 同步；点击 Windows 托盘里的 AltServer 图标 → Install AltStore → 选择你的 iPhone。
+5. 按工具提示，在自己电脑上输入 Apple 账号，完成 AltStore 安装。
+6. 按教程在 iPhone 设置中信任自己的开发者账号；iOS 16 及以后需要开启“隐私与安全性 → 开发者模式”并按提示重启。
+7. 把 InkPhrase-unsigned.ipa 放进 iPhone“文件”App，例如通过自己的 iCloud Drive 同步。
+8. 保持 AltServer 运行并让手机连接电脑；在手机打开 AltStore → My Apps → 左上角“+”，选择这个 IPA，按提示完成个人签名和安装。
+9. 成功后，iPhone 主屏幕会出现“拾句”，点击启动。
+
+免费账号的 App 通常每 7 天需要刷新签名。可以在 AltStore 的 My Apps 中用 Refresh All 刷新；满足电脑连接条件时也会尝试自动刷新。
+过期时 App 暂时打不开，不代表需要删除笔记。优先重新刷新签名，卸载前先备份。
+官方说明：https://faq.altstore.io/altstore-classic/your-altstore
+
+五、第一次使用拾句
+
+1. 摘录 → 拍摄书页，或从相册选择清晰的英文照片。
+2. 等待本机文字识别。沿着想摘录的文字划过；误选时用“擦除”。
+3. 点击倍率放大；切换“移动”可浏览照片，再切回“划选”。也可以使用“逐词选择”。
+4. 核对“摘录表达”和“原文语境”，填写释义、用法、例句、分类和来源。
+5. 点“保存到积累本”。在积累本里可搜索、编辑、选择笔记，导出 PDF 或调用系统打印。
+6. 设置 → 导出笔记备份，保存 JSON 文件，供以后恢复。
+
+英文识别和文字笔记可以离线使用。在线讲解服务目前没有配置，不能直接生成 AI 释义；可以先手动填写。
+相机、OCR、触控和打印尚需在你的 iPhone 上实际验证。58 mm PDF 不等于能直接连接所有蓝牙打印机。

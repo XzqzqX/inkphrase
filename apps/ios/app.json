@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "InkPhrase",
+    "slug": "inkphrase-native",
+    "version": "0.1.0",
+    "scheme": "inkphrase",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.inkphrase.personal",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": { "CFBundleDisplayName": "拾句", "ITSAppUsesNonExemptEncryption": false }
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-image-picker", { "photosPermission": "选择英文书页照片，用于本机文字识别和摘录。", "cameraPermission": "拍摄英文书页，用于本机文字识别和摘录。", "microphonePermission": false }],
+      ["expo-splash-screen", { "backgroundColor": "#F6F4ED", "image": "./assets/icon.png", "imageWidth": 140 }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
