@@ -1,0 +1,50 @@
+name: Build personal iPhone IPA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: personal-ios-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  device:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/ios
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/ios/package-lock.json
+      - name: Install exact dependencies
+        run: npm ci
+      - name: Check types, lint and core behavior
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+      - name: Build unsigned physical iPhone app
+        run: bash scripts/build-unsigned-ios.sh
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: InkPhrase-personal-iPhone
+          path: |
+            apps/ios/build/InkPhrase-unsigned.ipa
+            apps/ios/build/InkPhrase-unsigned.ipa.sha256
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iOS-build-log
+          path: apps/ios/build/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
